@@ -55,4 +55,6 @@ Sur Kind : provisioner rancher.io/local-path et volumeBindingMode: WaitForFirstC
     kubectl delete namespace lab2
     kubectl delete pv pv-mysql
     kubectl delete storageclass fast-ssd --ignore-not-found
-Ne pas supprimer la StorageClass standard.
+Ne ScreenShots
+<img width="427" height="232" alt="image" src="https://github.com/user-attachments/assets/19a85550-51b0-4679-a672-c6385b36570b" />
+
