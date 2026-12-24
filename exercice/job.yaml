@@ -1,0 +1,27 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: insert-products
+spec:
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+      - name: python
+        image: python:3.12-slim
+        env:
+        - name: PASSWORD
+          valueFrom: {secretKeyRef: {name: mysql-ex-pass, key: password}}
+        command: ["sh", "-c"]
+        args:
+        - |
+          pip install -q pymysql cryptography
+          python - <<'PY'
+          import os, pymysql
+          db = pymysql.connect(host="mysql-ex", user="root", password=os.environ["PASSWORD"], database="demo", autocommit=True)
+          c = db.cursor()
+          c.execute("CREATE TABLE IF NOT EXISTS products (id INT PRIMARY KEY, name VARCHAR(50))")
+          c.execute("INSERT IGNORE INTO products VALUES (1,'Clavier'), (2,'Souris')")
+          c.execute("SELECT * FROM products")
+          print(c.fetchall())
+          PY
